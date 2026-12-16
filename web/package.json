@@ -12,7 +12,7 @@
     "sync:cases": "node scripts/sync-cases.mjs",
     "predev": "npm run sync:cases",
     "pretest": "npm run sync:cases",
-    "prebuild": "npm run sync:cases"
+    "prebuild": "npm run sync:cases && npm run corpus"
   },
   "keywords": [],
   "author": "",
