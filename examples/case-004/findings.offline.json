@@ -1,0 +1,39 @@
+{
+  "documents": [
+    {
+      "path": "lease.md",
+      "status": "applied",
+      "reason": "lease with term and renewal option",
+      "evidence": { "section": "Section 3.1", "quote": "The Term shall expire on December 31, 2031" }
+    },
+    {
+      "path": "amendment-3.md",
+      "status": "unread",
+      "reason": "image-only scan; no text layer could be extracted, so its effect on the notice period is unknown"
+    }
+  ],
+  "items": [
+    {
+      "id": "renewal_notice",
+      "kind": "date",
+      "label": "Renewal option notice deadline (Section 3.2)",
+      "anchor": {
+        "date": "2031-12-31",
+        "quote": "The Term shall expire on December 31, 2031",
+        "source": "lease.md",
+        "section": "Section 3.1"
+      },
+      "leads": [
+        {
+          "value": 6,
+          "unit": "months",
+          "quote": "not less than six (6) months prior to the expiration of the Term",
+          "source": "lease.md",
+          "section": "Section 3.2"
+        }
+      ],
+      "governing": "lease.md",
+      "proposed": "2031-06-30"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "case": "case-004",
+  "note": "Amendment 3 is an image-only scan. No calendar may be published until a human reads it.",
+  "documents": [
+    { "path": "lease.md", "executed": "2018-05-01", "kind": "lease" },
+    { "path": "amendment-3.md", "executed": "2027-02-10", "kind": "amendment" }
+  ]
+}

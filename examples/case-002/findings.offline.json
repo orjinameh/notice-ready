@@ -1,0 +1,41 @@
+{
+  "documents": [
+    {
+      "path": "lease.md",
+      "status": "applied",
+      "reason": "sublease with term, extension option and exhibit F notice requirement",
+      "evidence": { "section": "Section 3.1", "quote": "The Term shall expire on March 31, 2030" }
+    }
+  ],
+  "items": [
+    {
+      "id": "renewal_notice",
+      "kind": "date",
+      "label": "Extension option notice deadline (Section 3.2)",
+      "anchor": {
+        "date": "2030-03-31",
+        "quote": "The Term shall expire on March 31, 2030",
+        "source": "lease.md",
+        "section": "Section 3.1"
+      },
+      "leads": [
+        {
+          "value": 9,
+          "unit": "months",
+          "quote": "not less than nine (9) months prior to the expiration of the Term",
+          "source": "lease.md",
+          "section": "Section 3.2"
+        },
+        {
+          "value": 180,
+          "unit": "days",
+          "quote": "at least one hundred eighty (180) days prior to the expiration date",
+          "source": "lease.md",
+          "section": "Exhibit F"
+        }
+      ],
+      "governing": "lease.md",
+      "proposed": "2029-06-30"
+    }
+  ]
+}

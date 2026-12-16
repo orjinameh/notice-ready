@@ -1,0 +1,131 @@
+{
+  "documents": [
+    {
+      "path": "lease.md",
+      "status": "applied",
+      "reason": "base lease: term, renewal option, notice addresses and method",
+      "evidence": { "section": "Section 3.1", "quote": "shall expire on June 30, 2029" }
+    },
+    {
+      "path": "amendment-1.md",
+      "status": "applied",
+      "reason": "amends the renewal notice period and both notice addresses",
+      "evidence": { "section": "Section 2", "quote": "deleting six (6) months and inserting twelve (12) months" }
+    },
+    {
+      "path": "amendment-2.md",
+      "status": "irrelevant",
+      "reason": "parking spaces only; no defined term affecting the term, notice period, notice address or method",
+      "evidence": { "section": "Section 1", "quote": "increase Tenant's reserved parking spaces from twelve (12) to fourteen (14)" }
+    }
+  ],
+  "items": [
+    {
+      "id": "renewal_notice",
+      "kind": "date",
+      "label": "Renewal option notice deadline (Section 3.2)",
+      "anchor": {
+        "date": "2029-06-30",
+        "quote": "shall expire on June 30, 2029",
+        "source": "lease.md",
+        "section": "Section 3.1"
+      },
+      "leads": [
+        {
+          "value": 6,
+          "unit": "months",
+          "quote": "not less than six (6) months prior to the expiration of the Term",
+          "source": "lease.md",
+          "section": "Section 3.2"
+        },
+        {
+          "value": 12,
+          "unit": "months",
+          "quote": "deleting six (6) months and inserting twelve (12) months",
+          "source": "amendment-1.md",
+          "section": "Section 2"
+        }
+      ],
+      "governing": "amendment-1.md",
+      "proposed": "2028-06-30"
+    },
+    {
+      "id": "premises",
+      "kind": "value",
+      "label": "Premises address",
+      "sources": [
+        {
+          "source": "lease.md",
+          "section": "Section 1.1",
+          "quote": "1200 Sixth Avenue, Suite 400, New York, NY 10036",
+          "value": "1200 Sixth Avenue, Suite 400, New York, NY 10036"
+        }
+      ],
+      "governing": "lease.md",
+      "proposed": "1200 Sixth Avenue, Suite 400, New York, NY 10036"
+    },
+    {
+      "id": "landlord_notice_address",
+      "kind": "value",
+      "label": "Landlord notice address",
+      "sources": [
+        {
+          "source": "lease.md",
+          "section": "Section 9.1",
+          "quote": "Harbor Property Management LLC, 450 Park Avenue, 9th Floor, New York, NY 10022",
+          "value": "Harbor Property Management LLC, 450 Park Avenue, 9th Floor, New York, NY 10022"
+        },
+        {
+          "source": "amendment-1.md",
+          "section": "Section 4",
+          "quote": "Harbor Property Management LLC, 1 Harbor Plaza, 12th Floor, Stamford, CT 06901",
+          "value": "Harbor Property Management LLC, 1 Harbor Plaza, 12th Floor, Stamford, CT 06901"
+        }
+      ],
+      "governing": "amendment-1.md",
+      "proposed": "Harbor Property Management LLC, 1 Harbor Plaza, 12th Floor, Stamford, CT 06901"
+    },
+    {
+      "id": "tenant_notice_address",
+      "kind": "value",
+      "label": "Tenant notice address",
+      "sources": [
+        {
+          "source": "lease.md",
+          "section": "Section 9.2",
+          "quote": "All notices to Tenant shall be delivered to the Premises",
+          "value": "The Premises, Attention: Chief Operating Officer"
+        },
+        {
+          "source": "amendment-1.md",
+          "section": "Section 3",
+          "quote": "88 Greenwich Street, 20th Floor, New York, NY 10006, Attention: Legal Department",
+          "value": "88 Greenwich Street, 20th Floor, New York, NY 10006, Attention: Legal Department"
+        }
+      ],
+      "governing": "amendment-1.md",
+      "proposed": "88 Greenwich Street, 20th Floor, New York, NY 10006, Attention: Legal Department"
+    },
+    {
+      "id": "notice_method",
+      "kind": "value",
+      "label": "Required notice method",
+      "sources": [
+        {
+          "source": "lease.md",
+          "section": "Section 9.1",
+          "quote": "by certified mail, return receipt requested, or by nationally recognized overnight courier",
+          "value": "certified mail, return receipt requested, or nationally recognized overnight courier; email not permitted"
+        },
+        {
+          "source": "amendment-1.md",
+          "section": "Section 4",
+          "quote": "Notice by certified mail or nationally recognized overnight courier remains required, and email notice remains prohibited",
+          "value": "certified mail, return receipt requested, or nationally recognized overnight courier; email not permitted"
+        }
+      ],
+      "governing": "amendment-1.md",
+      "proposed": "certified mail, return receipt requested, or nationally recognized overnight courier; email not permitted"
+    }
+  ]
+}

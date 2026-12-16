@@ -1,0 +1,5 @@
+{
+  "case": "case-002",
+  "note": "The body says nine months; Exhibit F says 180 days. There is no precedence clause.",
+  "documents": [{ "path": "lease.md", "executed": "2021-04-01", "kind": "sublease" }]
+}

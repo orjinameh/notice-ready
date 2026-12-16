@@ -1,0 +1,34 @@
+{
+  "documents": [
+    {
+      "path": "lease.md",
+      "status": "applied",
+      "reason": "lease with term and renewal option",
+      "evidence": { "section": "Section 3.1", "quote": "The Term shall expire on January 31, 2030" }
+    }
+  ],
+  "items": [
+    {
+      "id": "renewal_notice",
+      "kind": "date",
+      "label": "Renewal option notice deadline (Section 3.2)",
+      "anchor": {
+        "date": "2030-01-31",
+        "quote": "The Term shall expire on January 31, 2030",
+        "source": "lease.md",
+        "section": "Section 3.1"
+      },
+      "leads": [
+        {
+          "value": 90,
+          "unit": "days",
+          "quote": "Landlord shall provide Tenant ninety (90) days prior written notice",
+          "source": "lease.md",
+          "section": "Section 3.2"
+        }
+      ],
+      "governing": "lease.md",
+      "proposed": "2029-11-02"
+    }
+  ]
+}

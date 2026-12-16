@@ -1,0 +1,9 @@
+{
+  "case": "case-001",
+  "note": "Amendment 1 changes the renewal notice period and both notice addresses. Amendment 2 only touches parking.",
+  "documents": [
+    { "path": "lease.md", "executed": "2020-07-01", "kind": "lease" },
+    { "path": "amendment-1.md", "executed": "2026-03-01", "kind": "amendment" },
+    { "path": "amendment-2.md", "executed": "2026-08-01", "kind": "amendment" }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "case": "case-003",
+  "note": "The proposed lead-time quote does not exist in the lease. The gate must reject it.",
+  "documents": [{ "path": "lease.md", "executed": "2019-02-01", "kind": "lease" }]
+}
