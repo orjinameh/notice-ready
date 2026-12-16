@@ -2,7 +2,7 @@
 
 **A lease deadline should be verified before it becomes a calendar event.**
 
-[Live app](https://notice-ready.vercel.app) · [3-minute demo](https://youtu.be/7alSnxZ7PFE) · Built with [SubQ Savant](https://docs.subq.ai) for The Contextmaxxing Competition
+[Live app](https://notice-ready.vercel.app) · [3-minute demo](https://youtu.be/7alSnxZ7PFE) · [X post](https://x.com/orjinamehola/status/2133266884774572064) · Built with [SubQ Savant](https://docs.subq.ai) for The Contextmaxxing Competition
 
 A renewal option can be worth millions - and it evaporates if the notice reaches the wrong
 address, by the wrong method, after the real deadline. The deadline is usually not written
