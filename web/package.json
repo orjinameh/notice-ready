@@ -10,8 +10,8 @@
     "lint": "tsc --noEmit",
     "corpus": "tsx scripts/generate-portfolio.ts",
     "sync:cases": "node scripts/sync-cases.mjs",
-    "predev": "npm run sync:cases",
-    "pretest": "npm run sync:cases",
+    "predev": "npm run sync:cases && npm run corpus",
+    "pretest": "npm run sync:cases && npm run corpus",
     "prebuild": "npm run sync:cases && npm run corpus"
   },
   "keywords": [],
