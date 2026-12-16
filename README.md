@@ -76,7 +76,8 @@ The agent may add a date (or an address, or a notice method) to the calendar onl
 of these pass in code:
 
 1. **Quote check** - every input quote appears verbatim in the document it cites, after
-   normalizing whitespace and typographic punctuation.
+   normalizing whitespace and typographic punctuation. When a finding cites a page and the
+   source has pages (PDF), the quote must appear on that page.
 2. **Section check** - the section label the quote is attributed to exists in that document.
 3. **Coverage check** - every document in the manifest is accounted for with a verified
    quote. "Irrelevant" is a claim that must be proved (for example, a parking-only
@@ -274,6 +275,8 @@ case.json + documents
   runs your own documents - this is what the playground does.
 - `GET /api/calendar/<caseId>` downloads the verified dates as an `.ics` calendar with a
   90-day reminder alarm (a reminder, not the deadline).
+- `GET /api/notice/<caseId>` drafts a notice letter from fully verified fields only. It
+  returns `409` when any item is refused or any document is unread - no proof, no letter.
 
 The live route is capped at 300 seconds (`maxDuration`).
 
@@ -333,16 +336,15 @@ Yes - the playground accepts `.md` and `.txt` documents when the server has a
 - Precedence is ordered by execution date. A document can be signed earlier but effective
   later (a side letter, an estoppel). When the latest group disagrees, the gate refuses and
   a human resolves it.
-- Section labels are checked as text, not page numbers. Page-level citation is displayed
-  from the extractor but not yet verified.
+- Page-level quote verification applies to PDFs when a finding cites a page. Text files have
+  no pages, so they are checked at document level.
 - Scanned documents must be OCR'd upstream; unreadable input is a blocker, not a guess.
 - Not legal advice.
 
 ## Roadmap
 
-- Page-level quote verification for PDFs.
-- Notice packet export: the verified fields dropped into a ready-to-send notice letter.
-- Recorded live portfolio runs replayed in the app.
+- Recorded live portfolio runs replayed in the app (today's portfolio findings are generated
+  from ground truth; a single live request cannot realistically return all of that JSON).
 
 ## License
 
