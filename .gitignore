@@ -19,3 +19,6 @@ web/node_modules/
 web/.next/
 web/next-env.d.ts
 *.tsbuildinfo
+
+# Demo video (published on YouTube, not in git)
+demo/*.mp4

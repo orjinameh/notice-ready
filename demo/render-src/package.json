@@ -1,0 +1,14 @@
+{
+  "name": "notice-ready-demo",
+  "private": true,
+  "description": "Renders the NoticeReady product demo video (slides, narration, ffmpeg).",
+  "scripts": {
+    "capture": "node capture.js",
+    "render": "node render.js",
+    "compose": "node compose.js",
+    "tts": ".venv-tts/bin/python tts.py"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+shots/
+frames/
+clips/
+out/
+voice/
+.venv-tts/
+manifest.json
+master.wav

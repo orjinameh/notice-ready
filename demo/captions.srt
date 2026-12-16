@@ -1,0 +1,99 @@
+1
+00:00:00,350 --> 00:00:03,375
+A renewal option can be worth millions.
+
+2
+00:00:04,350 --> 00:00:11,500
+But it is only useful if the notice reaches the right address, through the right method, before the actual deadline.
+
+3
+00:00:12,350 --> 00:00:19,200
+And that deadline might not be in the original lease anymore. The deadline changed. Did your lease abstract?
+
+4
+00:00:19,350 --> 00:00:24,325
+NoticeReady reads the lease and every amendment using SubQ Savant.
+
+5
+00:00:25,350 --> 00:00:35,150
+Then it subjects every proposed result to a deterministic verification gate. The model finds the evidence. Code decides what can be trusted.
+
+6
+00:00:35,350 --> 00:00:42,575
+In this example, the original lease ends June 30, 2029, and requires six months' notice.
+
+7
+00:00:43,350 --> 00:00:49,050
+A later amendment changes that to twelve months, and updates both notice addresses.
+
+8
+00:00:50,350 --> 00:00:58,525
+Another amendment concerns parking only. NoticeReady must account for all three documents before accepting the result.
+
+9
+00:00:59,350 --> 00:01:05,575
+NoticeReady does not simply accept an AI-generated answer. It verifies five things.
+
+10
+00:01:06,350 --> 00:01:10,025
+One: every quotation is checked against its source.
+
+11
+00:01:11,350 --> 00:01:14,675
+Two: every section reference must exist.
+
+12
+00:01:16,350 --> 00:01:20,175
+Three: the full document chain must be accounted for.
+
+13
+00:01:21,350 --> 00:01:25,400
+Four: precedence is resolved using execution dates.
+
+14
+00:01:26,350 --> 00:01:30,425
+Five: deadline arithmetic is recomputed in code.
+
+15
+00:01:31,350 --> 00:01:34,425
+No evidence. No verified date.
+
+16
+00:01:35,350 --> 00:01:39,875
+For this case, the gate verifies five items, each with its source.
+
+17
+00:01:41,350 --> 00:01:53,250
+A June 30, 2028 renewal deadline, replacing the outdated December 30, 2028 calculation. The amendment moved the deadline six months earlier.
+
+18
+00:01:53,350 --> 00:02:02,400
+It also verifies the updated notice addresses and permitted delivery methods. Every accepted item carries its supporting evidence.
+
+19
+00:02:02,350 --> 00:02:06,625
+And when the evidence does not hold up, NoticeReady refuses.
+
+20
+00:02:07,350 --> 00:02:14,900
+Conflicting clauses are flagged. Here, nine months against 180 days, with no precedence clause.
+
+21
+00:02:16,350 --> 00:02:21,525
+Quotes that cannot be found are rejected. This sentence is nowhere in the lease.
+
+22
+00:02:22,350 --> 00:02:33,250
+An unreadable amendment blocks publication of the calendar entirely. A refusal is not a crash. It is the system protecting you from a false sense of certainty.
+
+23
+00:02:33,350 --> 00:02:42,050
+Verified results are available as human-readable calendars, machine-readable proofs, conflict reports and extraction findings.
+
+24
+00:02:42,350 --> 00:02:48,750
+Verified dates can also be exported to an ICS calendar with a 90-day reminder.
+
+25
+00:02:49,350 --> 00:02:55,450
+NoticeReady. Because a lease deadline should be verified before it becomes a calendar event.

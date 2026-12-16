@@ -1,15 +1,40 @@
 # NoticeReady
 
-**Verified critical dates and notice mechanics for commercial leases, built on SubQ Savant.**
+**A lease deadline should be verified before it becomes a calendar event.**
 
-A renewal option is worth nothing if you miss the notice window. NoticeReady reads a lease
-and every amendment with Savant, then refuses to put a date on the calendar unless a
-deterministic gate can prove it: the quote is verbatim, the amendment chain is accounted
-for, the address is current, and the arithmetic checks out.
+[Live app](https://notice-ready.vercel.app) · [3-minute demo](https://youtu.be/7alSnxZ7PFE) · Built with [SubQ Savant](https://docs.subq.ai) for The Contextmaxxing Competition
 
-> The abstract says the option opens in 2027. The lease says notice is due 180 days before
-> the term ends. An amendment moved the term end two years later and changed the notice
-> address. Savant reads all of it; the gate shows its work - or refuses.
+A renewal option can be worth millions - and it evaporates if the notice reaches the wrong
+address, by the wrong method, after the real deadline. The deadline is usually not written
+as a date. It is a lead time ("nine months prior to expiration") anchored to a term end that
+amendments move, in a notice section that amendments rewrite.
+
+NoticeReady reads the lease and every amendment with SubQ Savant, then refuses to publish
+a date, address or notice method unless a deterministic gate can prove it: the quote is
+verbatim, the whole document chain is accounted for, the governing document is the newest
+applicable one, and the arithmetic is recomputed in code.
+
+> **The point:** the model finds the evidence. Code decides what can be trusted. When it
+> can't be trusted, the product says so instead of guessing.
+
+## Start here: the 60-second tour
+
+Open [notice-ready.vercel.app](https://notice-ready.vercel.app) and walk the cases in order.
+Each one is designed to show a different verdict.
+
+| Open | What you should see | Exit |
+| --- | --- | --- |
+| [`case-001`](https://notice-ready.vercel.app/cases/case-001) | Five verified items. The renewal deadline is **2028-06-30**, and the app shows the superseded base-lease read: **2028-12-30**. Both notice addresses and the delivery method are verified too. | `0` |
+| [`case-002`](https://notice-ready.vercel.app/cases/case-002) | A refusal. The body says nine months, Exhibit F says 180 days, and nothing resolves which wins. No date is published. | `2` |
+| [`case-003`](https://notice-ready.vercel.app/cases/case-003) | A refusal. The proposed lead time quotes a sentence that is not in the lease. It is rejected, not averaged. | `2` |
+| [`case-004`](https://notice-ready.vercel.app/cases/case-004) | A block. One amendment is an image-only scan, so the entire calendar is withheld. | `3` |
+| [`portfolio-001`](https://notice-ready.vercel.app/cases/portfolio-001) | 250 leases, 639 documents, ~571k tokens in one pass: planted needles, seven conflicts and six premises leased twice with different deadlines. | `2` |
+
+Then open the [playground](https://notice-ready.vercel.app/play) and run any case yourself,
+or drop in your own lease documents.
+
+Short on time? The single most important screen is `case-001`: it is the only one that
+shows a deadline being *moved earlier* by an amendment - and proven.
 
 ## The problem
 
@@ -23,21 +48,8 @@ for, the address is current, and the arithmetic checks out.
 
 The failure is rarely a bad lease. It is a deadline that lives on a different page from the
 option, in a different document from the amendment, written as a lead time instead of a
-date.
-
-## What it does
-
-Input: a case folder with the lease documents and a `case.json` manifest (document list and
-execution dates).
-
-Output, in `examples/<case>/out/`:
-
-| File | Contents |
-| --- | --- |
-| `calendar.md` | Every verified item with its quotes, governing document and arithmetic |
-| `proofs.json` | The same as machine-readable proof, plus the document ledger |
-| `conflicts.md` | Every refused item and why (conflict, phantom quote, coverage) |
-| `findings.json` | Exactly what Savant proposed, kept next to what the gate accepted |
+date. A fluent summary of a lease is exactly the kind of output that can be right about the
+option and wrong about the only date that matters.
 
 ## The rule the agent follows
 
@@ -48,99 +60,63 @@ of these pass in code:
    normalizing whitespace and typographic punctuation.
 2. **Section check** - the section label the quote is attributed to exists in that document.
 3. **Coverage check** - every document in the manifest is accounted for with a verified
-   quote. "Irrelevant" is a claim that must be proved (e.g. a parking-only amendment), never
-   a silent skip. An unreadable document blocks the whole calendar.
+   quote. "Irrelevant" is a claim that must be proved (for example, a parking-only
+   amendment), never a silent skip. An unreadable document blocks the whole calendar.
 4. **Precedence check** - the item's governing document must be the latest executed document
    among the sources listed. If two sources in the latest group disagree, the item is
    refused: no guessing.
 5. **Arithmetic check** - for dates, the deadline is recomputed in code from the quoted
    anchor date minus the quoted lead time and must equal the proposed date.
 
-If 1, 2, 4 or 5 fail: no value for that item, a `CONFLICT` or `REJECTED` record, exit `2`.
-If 3 fails: no calendar at all, exit `3`.
+Fail 1, 2, 4 or 5 and you get no value for that item, a `CONFLICT` or `REJECTED` record, and
+exit `2`. Fail 3 and you get no calendar at all, exit `3`.
 
 ## How Savant is used
 
-- Model: `subq-savant-latest`, via the SubQ API at `https://api.subq.ai/v1` with the OpenAI
-  SDK (`web/lib/savant.ts` in the app, `notice_ready/savant.py` in the reference CLI).
-- One request per case: all documents in the context (text inline, PDFs as `file` parts), the
+- Model `subq-savant-latest` through the SubQ API at `https://api.subq.ai/v1`, with the
+  OpenAI SDK (`web/lib/savant.ts` in the app, `notice_ready/savant.py` in the reference CLI).
+- One request per case: all documents in context (text inline, PDFs as `file` parts), the
   manifest, and the extraction schema.
-- **Savant does** the long-context reading: every page of every document, finding the
-  clauses, quoting them, listing every source it found, and proposing a value.
+- **Savant does** the long-context reading: every page, finding the clauses, quoting them,
+  listing every source it found, and proposing a value.
 - **Savant does not** decide the outcome. Precedence, coverage and date arithmetic are
-  computed deterministically by `notice_ready/gate.py`. A model that invents a quote or
-  forgets an amendment cannot get past the gate.
+  computed deterministically by the gate. A model that invents a quote or forgets an
+  amendment cannot get past it.
 
-## Quickstart
+## Run it locally
+
+No API key needed for the offline demos: they replay the recorded Savant proposals.
+
+**CLI (Python reference implementation)**
 
 ```bash
-cd notice-ready
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # then set SUBQ_API_KEY
-```
-
-Offline demo (no API key, replays the recorded Savant proposals):
-
-```bash
-python -m notice_ready run examples/case-001 --offline
-```
-
-Live run on Savant:
-
-```bash
-python -m notice_ready run examples/case-001
-```
-
-A live run can legitimately end in refusals: the gate is stricter than the model, and a
-refusal is a result, not a crash. `out/findings.json` shows what Savant proposed next to
-what the gate accepted.
-
-A live Savant run of `case-001` verified all five items (deadline `2028-06-30`, both notice
-addresses, method and premises) - the same values as the offline fixture.
-
-Run everything:
-
-```bash
-for case in case-001 case-002 case-003 case-004; do
-  python -m notice_ready run examples/$case --offline
-done
+python -m notice_ready run examples/case-001 --offline   # exit 0
+python -m notice_ready run examples/case-002 --offline   # exit 2
+python -m notice_ready run examples/case-003 --offline   # exit 2
+python -m notice_ready run examples/case-004 --offline   # exit 3
 python -m unittest discover -s tests
 ```
 
-### The web app
-
-The Next.js app in `web/` is the interactive version: case list, verified items, refusals, the
-document ledger and cross-lease duplicates, plus a JSON API.
+**Web app (Next.js)**
 
 ```bash
 cd web
 npm install
-cp .env.example .env.local   # only needed for live Savant runs
-npm run sync:cases          # copy the fixtures from ../examples (also runs before dev/test/build)
-npm run corpus              # generate the 250-lease portfolio
-npm run dev                 # http://localhost:3000
-npm test                    # 14 tests: unit, golden cases, portfolio
+npm run dev     # http://localhost:3000 (fixtures sync and the portfolio generate automatically)
+npm test        # 14 tests: unit, golden cases, portfolio
 npm run build
 ```
 
-API:
+For live Savant runs, put `SUBQ_API_KEY` in `.env` (CLI) or `web/.env.local` (app), or set
+it in the server environment.
 
-- `POST /api/run` with `{"caseId": "case-001"}` replays the offline findings through the gate.
-  Add `"mode": "live"` to have Savant extract the case first (minutes, needs `SUBQ_API_KEY`).
-- `POST /api/run` with `{"documents": [{"path": "lease.md", "executed": "2020-07-01", "text": "..."}], "mode": "live"}`
-  runs your own documents (the playground page at `/play` does this).
-- `GET /api/calendar/<caseId>` downloads the verified dates as an `.ics` calendar with a
-  90-day reminder alarm.
-
-A live portfolio run is a very large request; the app caps the route at 300 seconds
-(`maxDuration`).
-
-The portfolio (`/cases/portfolio-001`) is 250 leases and 639 documents in one context
-(~571k tokens): 6 notice-changing amendments planted at the end of the corpus, 7
-body-vs-Exhibit-F conflicts, and 6 premises leased twice with different deadlines. Its
-offline findings are a replay fixture generated from the corpus ground truth, not a
-recorded model run; live mode runs Savant over the same corpus.
+A live run can legitimately end in refusals - the gate is stricter than the model, and a
+refusal is a result, not a crash. `out/findings.json` keeps exactly what Savant proposed
+next to what the gate accepted. A live Savant run of `case-001` verified all five items
+(deadline `2028-06-30`, both notice addresses, method and premises), matching the offline
+fixture.
 
 ## The demo corpus
 
@@ -151,6 +127,8 @@ recorded model run; live mode runs Savant over the same corpus.
 | `case-003` | Savant proposes a lead time whose quote does not exist in the lease | `2` |
 | `case-004` | An amendment is an image-only scan; nothing may be published until it is read | `3` |
 | `portfolio-001` | 250 leases, 639 documents, ~571k tokens; needles, conflicts and cross-lease duplicates | `2` |
+
+These are demonstration fixtures, not customer leases.
 
 ### case-001 - the contracts, with addresses
 
@@ -170,13 +148,13 @@ Tenant notice:   88 Greenwich Street, 20th Floor, New York, NY 10006, Attention:
 Method:          certified mail, return receipt requested, or overnight courier; email not permitted
 ```
 
-A tenant who trusted the base lease would think the deadline is six months later than it is.
+A tenant who trusted the base lease would think the deadline was six months later than it is.
 
 ### case-002 - the conflict
 
 One sublease, term ending 2030-03-31. Section 3.2 says "not less than nine (9) months";
-Exhibit F says "at least one hundred eighty (180) days". Both quotes verify; both are
-operative; there is no precedence clause. The gate refuses:
+Exhibit F says "at least one hundred eighty (180) days". Both quotes verify, both are
+operative, and there is no precedence clause. The gate refuses:
 
 ```
 refused  renewal_notice  conflict: two operative lead-time sources dated 2021-04-01
@@ -207,6 +185,27 @@ no calendar published
 
 A calendar missing one amendment is worse than no calendar, because it looks complete.
 
+## Try to break it
+
+The gate is the product, so the interesting demo is feeding it bad input:
+
+- Give two documents the same execution date but different notice periods: it refuses.
+- Hand it a plausible quote that isn't in the source: it rejects the item.
+- Leave one document unreadable: it publishes nothing.
+- Try to sneak an amendment past it: an unaccounted document is a coverage failure.
+
+## The portfolio: why long context
+
+`portfolio-001` is 250 leases and 639 documents (~571k tokens) in a single pass. It plants
+six notice-changing amendments at the end of the corpus - the needle a similarity-based
+retrieval step is most likely to miss - seven body-vs-Exhibit-F conflicts, and six premises
+leased twice with different deadlines. The cross-lease duplicate check only exists because
+every lease is in the same context.
+
+Its offline findings are a replay fixture generated from the corpus ground truth, **not** a
+recorded model run. Live mode runs Savant over the same corpus. Regenerate it with
+`npm run corpus` (`PORTFOLIO_LEASES=500` for a bigger one).
+
 ## Exit codes
 
 | Code | Meaning |
@@ -224,7 +223,7 @@ case.json + documents
   Savant extraction  (or findings.offline.json)
         |  proposed quotes, dates, addresses, governing source
         v
-  gate.py
+  the gate
     normalize(text)
     quote in document?        section in document?
     governing source == latest executed source?
@@ -234,6 +233,17 @@ case.json + documents
         v
   calendar.md  proofs.json  conflicts.md    exit 0 | 2 | 3
 ```
+
+## API
+
+- `POST /api/run` with `{"caseId": "case-001"}` replays the offline findings through the gate.
+  Add `"mode": "live"` to have Savant extract the case first (minutes, needs `SUBQ_API_KEY`).
+- `POST /api/run` with `{"documents": [{"path": "lease.md", "executed": "2020-07-01", "text": "..."}], "mode": "live"}`
+  runs your own documents - this is what the playground does.
+- `GET /api/calendar/<caseId>` downloads the verified dates as an `.ics` calendar with a
+  90-day reminder alarm (a reminder, not the deadline).
+
+The live route is capped at 300 seconds (`maxDuration`).
 
 ## Repo layout
 
@@ -245,39 +255,37 @@ notice-ready/
     render.py            calendar, proofs and conflicts output
     cli.py               `python -m notice_ready run <case> [--offline]`
   examples/            the four canonical cases
-    case-001/            full chain
-    case-002/            unresolved conflict
-    case-003/            phantom quote
-    case-004/            unreadable amendment
-  tests/
-    test_gate.py
+  tests/               reference tests
   web/                 Next.js app (the interactive demo)
-    app/                 case pages and /api/run
-    lib/                 TypeScript gate, portfolio cross-check, renderers
+    app/                 pages, /api/run, /api/calendar
+    lib/                 TypeScript gate, portfolio cross-check, Savant client, ICS
     scripts/             portfolio generator, case sync
     tests/               unit, golden-case and portfolio tests
+  demo/                video script, captions, and the render pipeline
 ```
+
+Why two implementations? The Python gate came first and is the reference; the TypeScript
+gate is the shipped app and is golden-tested against the same recorded outputs. Keeping
+both makes drift visible.
 
 ## Limits - what this does not claim
 
-- The gate cannot prove Savant found **every** clause. It proves that every claim is
-  quoted, that every document was accounted for, and that the math and precedence are
-  right. Clause recall is the model's job; the gate is the audit trail.
+- The gate cannot prove Savant found **every** clause. It proves every claim is quoted,
+  every document was accounted for, and the math and precedence are right. Clause recall is
+  the model's job; the gate is the audit trail.
 - Precedence is ordered by execution date. A document can be signed earlier but effective
   later (a side letter, an estoppel). When the latest group disagrees, the gate refuses and
   a human resolves it.
 - Section labels are checked as text, not page numbers. Page-level citation is displayed
   from the extractor but not yet verified.
-- Scanned documents must be OCR'd upstream; the gate treats unreadable input as a
-  blocker, not a guess.
+- Scanned documents must be OCR'd upstream; unreadable input is a blocker, not a guess.
 - Not legal advice.
 
 ## Roadmap
 
 - Page-level quote verification for PDFs.
 - Notice packet export: the verified fields dropped into a ready-to-send notice letter.
-- Live portfolio runs recorded and replayed (today the portfolio findings are a generated
-  replay fixture).
+- Recorded live portfolio runs replayed in the app.
 
 ## License
 
