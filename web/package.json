@@ -1,0 +1,35 @@
+{
+  "name": "notice-ready-web",
+  "version": "1.0.0",
+  "description": "Verified critical dates and notice mechanics for commercial leases, on SubQ Savant.",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "corpus": "tsx scripts/generate-portfolio.ts",
+    "sync:cases": "node scripts/sync-cases.mjs",
+    "predev": "npm run sync:cases",
+    "pretest": "npm run sync:cases",
+    "prebuild": "npm run sync:cases"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "next": "^16.5.2",
+    "openai": "^7.76.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
