@@ -4,7 +4,7 @@ import { loadAnyCase } from "@/lib/load-case";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const input = loadAnyCase(id);
+  const input = await loadAnyCase(id);
   if (!input) return new Response(`unknown case ${id}`, { status: 404 });
 
   const result = runGate(input);

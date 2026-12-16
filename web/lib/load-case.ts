@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { pdfPages } from "./pdf";
 import type { CaseInput, Findings, Manifest } from "./types";
 
 export function dataDir(): string {
@@ -21,6 +22,7 @@ export interface CaseSource {
   dir: string;
   manifest: Manifest;
   documents: Record<string, string>;
+  pages?: Record<string, string[]>;
 }
 
 function caseDir(id: string): string | null {
@@ -28,15 +30,25 @@ function caseDir(id: string): string | null {
   return fs.existsSync(path.join(dir, "case.json")) ? dir : null;
 }
 
-export function loadCaseSource(id: string): CaseSource | null {
+export async function loadCaseSource(id: string): Promise<CaseSource | null> {
   const dir = caseDir(id);
   if (!dir) return null;
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, "case.json"), "utf8")) as Manifest;
+
   const documents: Record<string, string> = {};
+  const pages: Record<string, string[]> = {};
   for (const entry of manifest.documents) {
-    documents[entry.path] = fs.readFileSync(path.join(dir, entry.path), "utf8");
+    const file = path.join(dir, entry.path);
+    if (entry.path.toLowerCase().endsWith(".pdf")) {
+      const extracted = await pdfPages(fs.readFileSync(file));
+      pages[entry.path] = extracted;
+      documents[entry.path] = extracted.join("\n");
+    } else {
+      documents[entry.path] = fs.readFileSync(file, "utf8");
+    }
   }
-  return { dir, manifest, documents };
+
+  return { dir, manifest, documents, pages: Object.keys(pages).length > 0 ? pages : undefined };
 }
 
 export function loadFindings(id: string): Findings | null {
@@ -47,8 +59,8 @@ export function loadFindings(id: string): Findings | null {
   return JSON.parse(fs.readFileSync(file, "utf8")) as Findings;
 }
 
-export function loadAnyCase(id: string): CaseInput | null {
-  const source = loadCaseSource(id);
+export async function loadAnyCase(id: string): Promise<CaseInput | null> {
+  const source = await loadCaseSource(id);
   const findings = loadFindings(id);
   if (!source || !findings) return null;
   return { ...source, findings };
@@ -69,6 +81,6 @@ export function portfolioStats(): { leases: number; documents: number; tokens: n
   return { leases: truth.leases.length, documents: manifest.documents.length, tokens: Math.round(chars / 4) };
 }
 
-export function loadPortfolio(): CaseInput | null {
+export function loadPortfolio(): Promise<CaseInput | null> {
   return loadAnyCase("portfolio-001");
 }

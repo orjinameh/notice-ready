@@ -81,12 +81,23 @@ function sectionIn(section: string | undefined, document: string): boolean {
   return !section || document.includes(normalize(section));
 }
 
-function verifySource(entry: { source?: string; quote?: string; section?: string }, docs: Record<string, string>): string | null {
+function verifySource(
+  entry: { source?: string; quote?: string; section?: string; page?: number },
+  docs: Record<string, string>,
+  pages?: Record<string, string[]>,
+): string | null {
   const source = entry.source ?? "";
   const document = docs[source];
   if (document === undefined) return `unknown source "${source}"`;
   if (!quoteIn(entry.quote ?? "", document)) {
     return `quote not found in ${source}: "${(entry.quote ?? "").slice(0, 90)}"`;
+  }
+  if (entry.page && pages?.[source]) {
+    const pageText = pages[source][entry.page - 1];
+    if (pageText === undefined) return `page ${entry.page} does not exist in ${source}`;
+    if (!quoteIn(entry.quote ?? "", normalize(pageText))) {
+      return `quote not found on page ${entry.page} of ${source}`;
+    }
   }
   if (!sectionIn(entry.section, document)) {
     return `section "${entry.section}" not found in ${source}`;
@@ -101,12 +112,17 @@ function latestExecuted(sources: string[], executed: Record<string, string>): st
   }, "");
 }
 
-function verifyDate(item: DateItem, docs: Record<string, string>, executed: Record<string, string>): Verified | Refusal {
+function verifyDate(
+  item: DateItem,
+  docs: Record<string, string>,
+  executed: Record<string, string>,
+  pages?: Record<string, string[]>,
+): Verified | Refusal {
   const itemId = item.id ?? "?";
   const anchor = item.anchor;
   const leads: LeadRef[] = item.leads ?? [];
 
-  const anchorProblem = anchor ? verifySource(anchor, docs) : "anchor is missing";
+  const anchorProblem = anchor ? verifySource(anchor, docs, pages) : "anchor is missing";
   if (anchorProblem) {
     return { itemId, kind: "rejected", reason: `anchor: ${anchorProblem}`, details: { anchor } };
   }
@@ -120,7 +136,7 @@ function verifyDate(item: DateItem, docs: Record<string, string>, executed: Reco
   }
 
   for (const lead of leads) {
-    const problem = verifySource(lead, docs);
+    const problem = verifySource(lead, docs, pages);
     if (problem) return { itemId, kind: "rejected", reason: `lead: ${problem}`, details: { lead } };
     if (!Number.isInteger(lead.value) || (lead.unit !== "months" && lead.unit !== "days")) {
       return { itemId, kind: "rejected", reason: "lead needs an integer value and unit months|days", details: { lead } };
@@ -185,11 +201,19 @@ function verifyDate(item: DateItem, docs: Record<string, string>, executed: Reco
       executed: executed[governing],
       arithmetic: `${formatIso(anchorDate)} minus ${winning.value} ${winning.unit} = ${computed}`,
       otherReads,
+      anchorPage: anchor.page ?? null,
+      leadPage: winning.page ?? null,
+      pageCheck: pages && (pages[anchor.source] || pages[winning.source]) ? "page-level" : "document-level",
     },
   };
 }
 
-function verifyValue(item: ValueItem, docs: Record<string, string>, executed: Record<string, string>): Verified | Refusal {
+function verifyValue(
+  item: ValueItem,
+  docs: Record<string, string>,
+  executed: Record<string, string>,
+  pages?: Record<string, string[]>,
+): Verified | Refusal {
   const itemId = item.id ?? "?";
   const sources: SourceRef[] = item.sources ?? [];
   if (sources.length === 0) {
@@ -197,7 +221,7 @@ function verifyValue(item: ValueItem, docs: Record<string, string>, executed: Re
   }
 
   for (const source of sources) {
-    const problem = verifySource(source, docs);
+    const problem = verifySource(source, docs, pages);
     if (problem) return { itemId, kind: "rejected", reason: problem, details: { source } };
   }
 
@@ -248,6 +272,8 @@ function verifyValue(item: ValueItem, docs: Record<string, string>, executed: Re
       superseded: sources.filter((source) => source !== winning),
       quote: winning.quote,
       section: winning.section,
+      page: winning.page ?? null,
+      pageCheck: pages && pages[winning.source] ? "page-level" : "document-level",
     },
   };
 }
@@ -294,7 +320,7 @@ function buildLedger(
   return { ledger, issues };
 }
 
-export function runGate({ manifest, documents, findings }: CaseInput): GateResult {
+export function runGate({ manifest, documents, pages, findings }: CaseInput): GateResult {
   const docs: Record<string, string> = {};
   for (const [path, text] of Object.entries(documents)) docs[path] = normalize(text);
 
@@ -306,7 +332,7 @@ export function runGate({ manifest, documents, findings }: CaseInput): GateResul
   const verified: Verified[] = [];
   const refusals: Refusal[] = [];
   for (const item of findings.items ?? []) {
-    const result = item.kind === "date" ? verifyDate(item, docs, executed) : verifyValue(item, docs, executed);
+    const result = item.kind === "date" ? verifyDate(item, docs, executed, pages) : verifyValue(item, docs, executed, pages);
     if ("itemId" in result && "kind" in result && (result.kind === "conflict" || result.kind === "rejected")) {
       refusals.push(result as Refusal);
     } else {

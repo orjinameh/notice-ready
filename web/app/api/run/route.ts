@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 
   let source: CaseSource;
   if (caseId) {
-    const loaded = loadCaseSource(caseId);
+    const loaded = await loadCaseSource(caseId);
     if (!loaded) return NextResponse.json({ error: `unknown case ${caseId}` }, { status: 404 });
     source = loaded;
   } else if (Array.isArray(uploads) && uploads.length > 0) {

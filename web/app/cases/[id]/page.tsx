@@ -9,7 +9,7 @@ import { duplicatePremises } from "@/lib/portfolio";
 
 export default async function CasePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const input = loadAnyCase(id);
+  const input = await loadAnyCase(id);
   if (!input) notFound();
 
   const result = runGate(input);
@@ -29,6 +29,9 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
       <div className="actions">
         <a className="button secondary" href={`/api/calendar/${id}`}>
           Add the deadline to your calendar (.ics)
+        </a>
+        <a className="button secondary" href={`/api/notice/${id}`}>
+          Draft the notice letter
         </a>
       </div>
       <ResultView result={result} duplicates={duplicates} compactLedger={id === "portfolio-001"} />

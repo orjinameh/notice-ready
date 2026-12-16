@@ -15,6 +15,7 @@ export interface AnchorRef {
   quote: string;
   source: string;
   section?: string;
+  page?: number;
 }
 
 export interface LeadRef {
@@ -23,6 +24,7 @@ export interface LeadRef {
   quote: string;
   source: string;
   section?: string;
+  page?: number;
 }
 
 export interface SourceRef {
@@ -30,6 +32,7 @@ export interface SourceRef {
   section?: string;
   quote: string;
   value: string;
+  page?: number;
 }
 
 export interface DateItem {
@@ -68,6 +71,8 @@ export interface Findings {
 export interface CaseInput {
   manifest: Manifest;
   documents: Record<string, string>;
+  /** Per-page text for documents that have pages (PDFs). */
+  pages?: Record<string, string[]>;
   findings: Findings;
 }
 
